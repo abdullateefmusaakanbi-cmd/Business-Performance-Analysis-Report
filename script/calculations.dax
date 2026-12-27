@@ -1,0 +1,48 @@
+#1. Finding the active customers
+ 
+Active Customers = CALCULATE(
+      DISTINCTCOUNT(Orders[CustomerID]),
+      Orders[OrderStatus] IN {"Completed","Shipped"},
+      Orders[OrderDate] > DATE(2026,6,24)
+  )
+
+#2. Average Order Value
+
+Average Order Value = AVERAGE(
+     Order_Items[UnitPrice]
+)
+
+#3. Buyers
+
+Buyers = CALCULATE(
+    DISTINCTCOUNT(Orders[CustomerID]),
+    Orders[OrderStatus] IN {"Completed","Shipped"}
+    )
+
+#4. Data Issues
+
+Data Issues = COUNTROWS(
+    FILTER(Customers,Customers[State Issue] <> "OK" || Customers[IsDuplicate])
+    ) 
+    +
+    COUNTROWS(FILTER(Opportunities, NOT ISBLANK(Opportunities[ClosedDate]) &&
+    Opportunities[ClosedDate] < Opportunities[CreatedDate])
+    )
+
+#5. Days to close
+
+Days to Close = AVERAGEX(
+    FILTER(
+        Opportunities,
+        NOT ISBLANK(Opportunities[ClosedDate]) && Opportunities[ClosedDate] >=
+        Opportunities[CreatedDate]),
+    DATEDIFF(Opportunities[CreatedDate], Opportunities[ClosedDate],DAY)
+)
+
+#6. Inactive customers for 6 Months
+
+Inactive 6 Months = [Buyers] - [Active Customers]
+
+Inactive 6 Months = [Buyers] - [Active Customers]
+
+#7.
