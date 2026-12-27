@@ -76,7 +76,7 @@ Online is the largest displayed sales channel. Further investment should conside
 
 ## 2. Sales Pipeline and Team Performance
 
-![Pipeline and Sales Representatives Dashboard](./images/pipeline-and-reps.png)
+![Pipeline and Sales Representatives Dashboard](https://github.com/abdullateefmusaakanbi-cmd/Business-Performance-Analysis-Report/blob/8cfe059971208762aa7758c81b1a996b3a8804b1/images/Screenshot%202026-12-27%20073933.png)
 
 ### Key Findings
 
@@ -110,7 +110,7 @@ This is an illustrative estimate. Actual revenue will depend on deal size, stage
 
 ## 3. Customer Behavior and Data Quality
 
-![Customers and Data Quality Dashboard](./images/customers-and-data-quality.png)
+![Customers and Data Quality Dashboard](https://github.com/abdullateefmusaakanbi-cmd/Business-Performance-Analysis-Report/blob/8cfe059971208762aa7758c81b1a996b3a8804b1/images/Screenshot%202026-12-27%20073953.png)
 
 ### Key Findings
 
