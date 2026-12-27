@@ -16,7 +16,7 @@ The immediate priorities are to validate the reported losses, improve profitabil
 
 ## 1. Sales Performance
 
-![Sales Performance Dashboard](./images/sales-performance.png)
+![Sales Performance Dashboard](https://github.com/abdullateefmusaakanbi-cmd/Business-Performance-Analysis-Report/blob/b8b6ceff97acf5089c371c2787361b10a025262b/images/Screenshot%202026-12-27%20073901.png)
 
 ### Key Findings
 
