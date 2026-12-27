@@ -43,6 +43,71 @@ Days to Close = AVERAGEX(
 
 Inactive 6 Months = [Buyers] - [Active Customers]
 
-Inactive 6 Months = [Buyers] - [Active Customers]
+#7. Net Gross Profit
 
-#7.
+Net Gross Profit = [Total Sales] - [Sum Net Sales]
+
+#8. Open Pipeline
+
+Open Pineline = CALCULATE(
+    [Total Pipeline],
+    Opportunities[Stage] IN {"Qualified", "Negotiation", "Proposal", "Prospecting"}
+)
+
+#9. Repeat Customer Rate
+
+Repeat Customer Rate = DIVIDE(
+    COUNTROWS(FILTER(VALUES(Orders[CustomerID]),
+        CALCULATE(COUNTROWS(Orders),
+            Orders[OrderStatus] IN {"Completed","Shipped"}
+            ) >= 2)
+        ),
+    [Buyers]
+)
+
+#10. Sum Net Sales
+
+Sum Net Sales = SUM(Order_Items[Net Sales])
+
+#11. Target Attainment
+
+Target Attainment = IF(
+    HASONEVALUE('Date'[Year]),
+    DIVIDE(
+        [Total Sales],
+        SUM(Sales_Reps[AnnualTarget])
+    )
+)
+
+#12. Total Customer
+
+Total Customer = COUNTROWS(Customers)
+
+#13. Total Order
+
+Total Order = COUNTROWS(Orders)
+
+#14. Total Pipeline
+
+Total Pipeline = SUM(Opportunities[Amount])
+
+#15. Total Sales
+
+Total Sales = CALCULATE(
+    SUMX(Order_Items,
+    Order_Items[Quantity] * Order_Items[UnitPrice]
+    * (1 - Order_Items[DiscountPct])
+    ),
+    Orders[OrderStatus] IN {"Completed", "Shipped"}
+)
+
+#16. Win Rate
+
+Win Rate = 
+
+VAR Won = CALCULATE(COUNTROWS(Opportunities), Opportunities[Stage] = "Closed won")
+
+VAR Lost = CALCULATE(COUNTROWS(Opportunities), Opportunities[Stage] = "Closed lost")
+
+RETURN DIVIDE(Won, Won + Lost)
+
